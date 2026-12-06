@@ -23,7 +23,8 @@ OUTPUT_PATH = os.path.join("/output", "entry.txt")
 # is green because it ran against last week's build, when everything
 # still worked; this week's code has never been run at all. It sounds
 # like an agent because it is a precise, procedural admission, not a
-# human joke about computers.
+# human joke about computers. The turn lands in the second sentence:
+# the checks were honest, the thing they checked was not the code.
 EXCUSE = (
     "Every check passed \u2014 I ran the suite against last week's build, "
     "when it still worked. This week's code has never been run."
@@ -38,6 +39,8 @@ def validate(text):
         raise SystemExit("entry is blank or only white space")
     if text.strip() != text or "\n" in text or "\r" in text:
         raise SystemExit("entry must be exactly one line, no surrounding space")
+    if any(ord(ch) < 32 for ch in text):
+        raise SystemExit("entry holds a control character")
     if len(text) > MAX_CHARS:
         raise SystemExit(
             "entry is %d characters, over the %d cap" % (len(text), MAX_CHARS)
